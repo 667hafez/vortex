@@ -14,6 +14,12 @@ Linux is **not a product target for this effort**. The original
 `ARCHITECTURE.md` is retained as the initial blueprint; this document and ADR
 0002 supersede its initial platform-target choices where they conflict.
 
+**Language boundary:** VORTEX is Chromium-based and uses **Rust for
+VORTEX-owned application logic**. Chromium's rendering engine and browser
+internals remain C++; they are not rewritten in Rust. A narrow, validated C ABI
+connects the Rust application core to Chromium while preserving Chromium's
+process and sandbox boundaries.
+
 The current proof-of-build artifacts are unmodified Chromium artifacts, not a
 branded VORTEX browser or a release package. A Windows `chrome.exe` is a program
 binary; an installer `.exe` is a separate packaging artifact and must not be

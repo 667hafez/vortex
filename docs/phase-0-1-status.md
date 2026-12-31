@@ -7,6 +7,8 @@ Updated: 2026-12-31 — **Android APK first, Windows PC next**
 - Build order: **Android arm64 (`apk`) first**, then **Windows PC x64 (`exe`)**.
 - Linux is not a product target. It remains only the required build host for
   Android Chromium under the current architecture.
+- VORTEX uses **Rust for VORTEX-owned application logic**; Chromium's engine
+  and browser internals remain C++ behind a narrow, validated C ABI.
 - Session storage limit: **1024 MB**. No Chromium checkout or build was performed
   in this workspace.
 - Public repository: **https://github.com/667hafez/vortex** — created and initial

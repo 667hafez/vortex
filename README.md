@@ -14,6 +14,9 @@ integrations.
   a branded VORTEX APK.
 - **Windows PC (x64), next:** browser executable (`chrome.exe`) and, later, a
   validated installer executable.
+- **Language boundary:** Rust implements VORTEX-owned application logic;
+  Chromium's engine and browser internals remain C++ and are not rewritten in
+  Rust.
 - **Linux is not a product target for this effort.** Android still needs a
   Linux/CI build host under the current Chromium architecture.
 
@@ -38,9 +41,9 @@ The original [ARCHITECTURE.md](ARCHITECTURE.md) remains the initial blueprint.
 - GitHub repository: **public [`667hafez/vortex`](https://github.com/667hafez/vortex)**.
   It was created through GitHub CLI device authorization; no token is stored in
   the workspace.
-- Initial proof-of-build targets:
-  - Windows x64 desktop (`chrome`, producing `chrome.exe`).
-  - Android arm64 (`chrome_public_apk`, producing an APK).
+- Build order and proof-of-build targets:
+  1. Android arm64 (`chrome_public_apk`, producing an APK) first.
+  2. Windows x64 desktop (`chrome`, producing `chrome.exe`) next.
 - Proposed Chromium baseline: **159.0.8154.112**, commit
   `320e043c27115e490236803d38a3bac84239eff5`.
 - Compatible `depot_tools` revision:
