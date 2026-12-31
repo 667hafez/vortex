@@ -1,0 +1,46 @@
+# Chromium and depot_tools checkouts (keep them outside the VORTEX repository)
+/chromium/src/
+/chromium/out/
+/depot_tools/
+/out/
+
+# Build outputs and packages
+*.apk
+*.aab
+*.dmg
+*.deb
+*.AppImage
+/target/
+/platforms/android/app/build/
+/platforms/android/.gradle/
+/platforms/android/.cxx/
+/local.properties
+
+# Rust and editor files (the Rust workspace is a later phase)
+*.rs.bk
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs, profiles, and local build metadata
+*.log
+*.profraw
+*.profdata
+/profile*/
+*.sqlite
+*.sqlite3
+*.db
+
+# Local configuration and credentials: never commit these
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem

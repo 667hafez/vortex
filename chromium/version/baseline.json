@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "project": "VORTEX",
+  "selected_at": "2026-12-31",
+  "status": "proposed-not-build-verified",
+  "scope": {
+    "product_targets": [
+      "windows-x86_64",
+      "android-arm64"
+    ],
+    "linux_product_target": false,
+    "session_storage_limit_mb": 1024,
+    "local_chromium_checkout_permitted": false
+  },
+  "chromium": {
+    "tag": "159.0.8154.112",
+    "commit": "320e043c27115e490236803d38a3bac84239eff5",
+    "source": "https://chromium.googlesource.com/chromium/src",
+    "source_tree": "https://chromium.googlesource.com/chromium/src/+/320e043c27115e490236803d38a3bac84239eff5",
+    "version_file": "chrome/VERSION",
+    "version": {
+      "major": 159,
+      "minor": 0,
+      "build": 8154,
+      "patch": 112
+    },
+    "selection_basis": "Android stable 159.0.8154.112 dated 2026-12-17; the same source baseline is used for the Windows proof-of-build. Tag and chrome/VERSION verified against the official Chromium source. This is not a Linux product target.",
+    "release_evidence": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+    "android_release_evidence": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01616861603.html"
+  },
+  "depot_tools": {
+    "revision": "4f03b64de807e57fa0c1168cb3e272237bc21511",
+    "source": "https://chromium.googlesource.com/chromium/tools/depot_tools",
+    "selection": "Latest origin/main commit before the pinned Chromium commit timestamp (2026-12-16T21:20:33Z), following Chromium's building_old_revisions.md guidance.",
+    "chromium_commit_timestamp": "2026-12-16T21:20:33Z",
+    "auto_update": "Set DEPOT_TOOLS_UPDATE=0 for proof-of-build checkouts."
+  },
+  "targets": [
+    {
+      "name": "windows-x86_64",
+      "host_os": "windows",
+      "host_cpu": "x86_64",
+      "target_os": "win",
+      "target_cpu": "x64",
+      "output_dir": "out/Windows",
+      "build_target": "chrome",
+      "expected_binary": "out/Windows/chrome.exe",
+      "optional_installer_target": "mini_installer"
+    },
+    {
+      "name": "android-arm64",
+      "build_host_os": "linux",
+      "build_host_cpu": "x86_64",
+      "target_os": "android",
+      "target_cpu": "arm64",
+      "output_dir": "out/Android",
+      "build_target": "chrome_public_apk",
+      "expected_artifacts": "APK files under out/Android; verify with find after building"
+    }
+  ],
+  "build": {
+    "status": "not-run",
+    "unmodified_source_required": true,
+    "sandbox_must_remain_enabled": true,
+    "external_build_required": true,
+    "validation_report": null,
+    "validation_report_status": "not-created"
+  }
+}
