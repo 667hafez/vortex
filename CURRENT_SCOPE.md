@@ -33,9 +33,10 @@ claimed until `mini_installer` or another installer flow has actually succeeded.
 
 ## GitHub
 
-GitHub is not available as a connector in this session, and the GitHub CLI is
-not installed. No repository, API, or Actions operation has been performed.
-GitHub is a repository/CI platform, not an APK or EXE build SDK. After authorized
-access is available, GitHub Actions may be evaluated for hosted or self-hosted
-builds; runner capacity and Chromium's large checkout/build requirements must be
-verified first.
+GitHub was unavailable as a connector, so GitHub CLI device authorization was
+used instead. The public repository `667hafez/vortex` has been created and the
+initial scaffold pushed. Authentication credentials are kept outside the
+workspace and are not printed or committed. GitHub is a repository/CI platform,
+not an APK or EXE build SDK. GitHub Actions may be evaluated for hosted or
+self-hosted builds; runner capacity and Chromium's large checkout/build
+requirements must be verified first.

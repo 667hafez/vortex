@@ -34,8 +34,9 @@ The original [ARCHITECTURE.md](ARCHITECTURE.md) remains the initial blueprint.
 ## Confirmed starting decisions
 
 - Project name: **VORTEX**.
-- Intended GitHub repository: **public `vortex`**. It has **not** been created;
-  GitHub is unavailable as a connector in this session.
+- GitHub repository: **public [`667hafez/vortex`](https://github.com/667hafez/vortex)**.
+  It was created through GitHub CLI device authorization; no token is stored in
+  the workspace.
 - Initial proof-of-build targets:
   - Windows x64 desktop (`chrome`, producing `chrome.exe`).
   - Android arm64 (`chrome_public_apk`, producing an APK).

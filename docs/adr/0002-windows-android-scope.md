@@ -25,9 +25,10 @@ for this session and asked whether GitHub could simplify artifact creation.
 6. Retain the `.112` source pin as a common baseline: the official Android
    release identifies `159.0.8154.112`, and the desktop update lists `.112/.113`
    for Windows/Mac. This is a source selection, not a Linux product target.
-7. Do not claim GitHub connectivity. If authorized access becomes available,
-   evaluate GitHub Actions for build orchestration and artifact upload; GitHub
-   itself does not supply the Android or Windows build SDKs.
+7. Use GitHub CLI device authorization when the connector is unavailable. After
+   the initial repository setup, evaluate GitHub Actions for build orchestration
+   and artifact upload; GitHub itself does not supply the Android or Windows
+   build SDKs.
 
 ## Consequences
 
