@@ -39,7 +39,7 @@ contributions.
 | Pin a Chromium revision | Complete as a proposed pin: `159.0.8154.112` at `320e043c27115e490236803d38a3bac84239eff5`. |
 | Pin compatible `depot_tools` | Complete as a proposed pin: `4f03b64de807e57fa0c1168cb3e272237bc21511`. |
 | Select build order | Complete: Android APK first, Windows PC next; Linux product target removed. |
-| Prepare Android CI | Complete locally — manual workflow and build helper added; **not triggered**. |
+| Prepare Android CI | Complete on GitHub — manual workflow and build helper pushed; **not triggered**. |
 | Register self-hosted Android runner | Pending owner setup — workflow requires `self-hosted`, `linux`, `x64`, and `vortex-android` labels. |
 | Document build steps and resource requirements | Complete in the Android runner guide and combined runbook; actual host versions remain to be recorded. |
 | Build unmodified Chromium on a suitable external machine | Not run; no suitable runner is registered yet. |
