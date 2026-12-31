@@ -2,13 +2,13 @@
 
 Owner direction: 2026-12-31
 
-## Product targets
+## Product targets and build order
 
-- **Windows PC (x64):** produce a Windows browser executable (`chrome.exe`) and,
-  when packaging is validated, a Windows installer executable through
-  Chromium's `mini_installer` target.
-- **Android (arm64):** produce an Android APK through Chromium's
-  `chrome_public_apk` target.
+1. **Android (arm64), first:** produce an unmodified Chromium APK through
+   `chrome_public_apk`, then produce a branded VORTEX APK in Phase 2.
+2. **Windows PC (x64), next:** produce a Windows browser executable
+   (`chrome.exe`) and, when packaging is validated, a Windows installer
+   executable through Chromium's `mini_installer` target.
 
 Linux is **not a product target for this effort**. The original
 `ARCHITECTURE.md` is retained as the initial blueprint; this document and ADR

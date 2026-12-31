@@ -1,4 +1,7 @@
-# Phase 1: Windows PC and Android proof of build
+# Phase 1: Android APK first, then Windows PC
+
+**Build order:** Android arm64 first using a self-hosted Linux runner; Windows
+x64 second. See [Android self-hosted runner instructions](android-self-hosted-runner.md).
 
 **Status:** prepared on 2026-12-31; not executed.  
 **Session constraint:** 1024 MB storage; do not fetch or build Chromium here.  

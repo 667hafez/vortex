@@ -10,9 +10,10 @@ integrations.
 
 ## Current owner-directed scope
 
-- **Windows PC (x64):** browser executable (`chrome.exe`) and, later, a validated
-  installer executable.
-- **Android (arm64):** Android APK.
+- **Android (arm64), first:** unmodified Chromium APK proof of build, followed by
+  a branded VORTEX APK.
+- **Windows PC (x64), next:** browser executable (`chrome.exe`) and, later, a
+  validated installer executable.
 - **Linux is not a product target for this effort.** Android still needs a
   Linux/CI build host under the current Chromium architecture.
 

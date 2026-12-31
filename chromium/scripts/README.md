@@ -1,13 +1,13 @@
 # Build scripts
 
-No host-specific build helper is enabled in this session.
+- `build-android-ci.sh`: Android-first CI helper for a suitable external
+  self-hosted Linux x86_64 runner. It reads the pinned baseline, checks host
+  resources, builds unmodified Chromium's `chrome_public_apk`, and writes APK
+  hashes and build metadata.
 
-The previous Linux-oriented helper has been removed because the owner directed
-the current product scope to Windows PC and Android and specified a 1024 MB
-session storage limit. The host-specific commands are documented in
-`../../docs/build/phase-1-windows-android.md`.
+The helper refuses to run unless `VORTEX_ALLOW_ANDROID_BUILD=1` and an external
+`VORTEX_ANDROID_BUILD_ROOT` are explicitly provided. The workflow is
+`.github/workflows/android-apk.yml`; it is manual-only and waits for a runner
+labeled `vortex-android`.
 
-After external validation, add small Windows PowerShell and Android Bash helpers
-that verify the pinned commit and a clean checkout, build only the requested
-target, and record artifact hashes. Do not add a helper that downloads Chromium
-or SDK dependencies into this session workspace.
+No Windows helper is enabled yet. Windows remains the subsequent product target.

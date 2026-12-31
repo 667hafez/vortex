@@ -4,6 +4,7 @@
   "selected_at": "2026-12-31",
   "status": "proposed-not-build-verified",
   "scope": {
+    "build_priority": "android-first",
     "product_targets": [
       "windows-x86_64",
       "android-arm64"

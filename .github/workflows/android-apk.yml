@@ -1,0 +1,38 @@
+name: Android APK proof of build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-proof
+  cancel-in-progress: false
+
+jobs:
+  android-apk:
+    name: Build unmodified Chromium Android APK
+    runs-on: [self-hosted, linux, x64, vortex-android]
+    timeout-minutes: 360
+    steps:
+      - name: Check out the VORTEX scaffold
+        uses: actions/checkout@v4
+        with:
+          path: vortex
+
+      - name: Build the pinned Android target
+        env:
+          VORTEX_ALLOW_ANDROID_BUILD: "1"
+          VORTEX_ANDROID_BUILD_ROOT: ${{ runner.temp }}/vortex-android-build
+        run: "$GITHUB_WORKSPACE/vortex/chromium/scripts/build-android-ci.sh"
+
+      - name: Upload APK and build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: vortex-chromium-android-arm64
+          path: |
+            ${{ runner.temp }}/vortex-android-build/out/Android/**/*.apk
+            ${{ runner.temp }}/vortex-android-build/android-build-metadata.txt
+          if-no-files-found: error
+          retention-days: 7
